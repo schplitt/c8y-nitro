@@ -9,7 +9,7 @@ export interface C8YAPIClientOptions {
 export interface C8yCacheOptions {
   credentialsTTL?: number;
   defaultTenantOptionsTTL?: number;
-  tenantOptions?: C8YTenantOptionKeysCacheConfig;
+  tenantOptions?: C8YTenantOptionKeysCacheConfig$1;
 }
 export interface C8yDevOptions {
   injectUser?: boolean;
@@ -36,7 +36,7 @@ export interface C8YManifest {
   requestedResources?: RequestedResources;
   settings?: Option[];
   settingsCategory?: string;
-  requiredRoles?: C8YRole$1[];
+  requiredRoles?: C8YRole[];
   roles?: string[];
   livenessProbe?: Probe;
   readinessProbe?: Probe;
@@ -100,6 +100,6 @@ export type C8YSettingsCategory = C8YGenerated extends {
 export type C8YTenantOptionKey = C8YGenerated extends {
   tenantOptionKey: infer K extends string;
 } ? K : string;
-export type C8YTenantOptionKeysCacheConfig = Partial<Record<C8YTenantOptionKey$1, number>>;
+export type C8YTenantOptionKeysCacheConfig = Partial<Record<C8YTenantOptionKey, number>>;
 export type TenantCredentials = Record<string, ICredentials>;
 // #endregion

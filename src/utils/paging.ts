@@ -13,10 +13,10 @@ import type { IResultList } from '@c8y/client'
  * filter that produced the first page — so there is no client to pass and no
  * ambiguity between user, tenant, or microservice clients.
  */
-export type PageSource<T>
-  = | IResultList<T>
-    | Promise<IResultList<T>>
-    | (() => IResultList<T> | Promise<IResultList<T>>)
+export type PageSource<T> =
+  | IResultList<T>
+  | Promise<IResultList<T>>
+  | (() => IResultList<T> | Promise<IResultList<T>>)
 
 /**
  * Optional safety guards for walking large or unbounded Cumulocity collections.

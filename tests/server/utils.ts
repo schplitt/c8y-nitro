@@ -32,8 +32,7 @@ export function sleep(ms: number) {
  */
 export function captureLogs() {
   const spies = (['log', 'info', 'warn', 'error'] as const).map((method) =>
-    vi.spyOn(console, method).mockImplementation(() => {}),
-  )
+    vi.spyOn(console, method).mockImplementation(() => {}))
 
   return {
     output: () => spies
