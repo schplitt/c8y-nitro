@@ -55,10 +55,10 @@ export type TaskHandler<TPayload = TaskRegistryPayload, TResult = unknown>
  *   taken literally (never re-projected to another timezone). Times in the past
  *   fire almost immediately.
  */
-export type JobSchedule
-  = | { cron: string }
-    | { in: number | string }
-    | { at: Date | string }
+export type JobSchedule =
+  | { cron: string }
+  | { in: number | string }
+  | { at: Date | string }
 
 /**
  * Options for scheduling a job via {@link TaskRegistry.scheduleJob}.
