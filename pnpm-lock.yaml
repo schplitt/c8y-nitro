@@ -202,8 +202,8 @@ catalogs:
       specifier: ^4.0.0-rc.4
       version: 4.0.0-rc.4
     c8y-realtime:
-      specifier: ^0.4.0
-      version: 0.4.0
+      specifier: ^0.4.1
+      version: 0.4.1
     changelogithub:
       specifier: ^15.0.5
       version: 15.0.5
@@ -223,8 +223,8 @@ catalogs:
       specifier: ^2.38.1
       version: 2.38.1
     fake-c8y:
-      specifier: ^0.5.1
-      version: 0.5.1
+      specifier: ^0.5.2
+      version: 0.5.2
     fflate:
       specifier: ^0.8.3
       version: 0.8.3
@@ -289,7 +289,7 @@ importers:
         version: 4.0.0-rc.4(dotenv@17.3.1)(giget@3.3.1)(jiti@2.6.1)
       c8y-realtime:
         specifier: 'catalog:'
-        version: 0.4.0
+        version: 0.4.1
       citty:
         specifier: 'catalog:'
         version: 0.2.2
@@ -304,7 +304,7 @@ importers:
         version: 2.38.1(nitro@3.0.261103-rc)(ofetch@1.5.1)(vite@8.4.0(@types/node@26.6.11)(jiti@2.6.1)(yaml@2.9.0))
       fake-c8y:
         specifier: 'catalog:'
-        version: 0.5.1
+        version: 0.5.2
       fflate:
         specifier: 'catalog:'
         version: 0.8.3
@@ -1587,8 +1587,8 @@ packages:
       magicast:
         optional: true
 
-  c8y-realtime@0.4.0:
-    resolution: {integrity: sha512-T/QoJ46aS276vX3NZO/AZUVnc/XdkBI73k+ZzNNwnd62gu1gW6vD4/9TS/wPtIa4WqGaL4nYjYoB4x284+bOcA==}
+  c8y-realtime@0.4.1:
+    resolution: {integrity: sha512-SJ9IwErfxJgpbljpv1blbXVY2LFKFIpUwYO8f7yCZHfdKdlisnpzzxXSMnorV/znpFpBcEd8rTElfFQpwDB9RA==}
     engines: {node: '>=22.0.0'}
 
   cac@7.0.0:
@@ -2137,8 +2137,8 @@ packages:
   extend@3.0.2:
     resolution: {integrity: sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g==}
 
-  fake-c8y@0.5.1:
-    resolution: {integrity: sha512-YqjG/DoGNIcHxyUXscf3mn5IF/oixay1LSVbG02edTxCF52+s+YZJ2Cc+h6nvxFVA8XLg8mgEKu11JFpo+lqzA==}
+  fake-c8y@0.5.2:
+    resolution: {integrity: sha512-4fEt5xjz3Zm9AjZygEUHct4jPUJYtsYe7ZgI7/e9Twmr/7GdDzZyBobAjbilGn87BSCtu1JigZ8huq2+FTr0nQ==}
     engines: {node: '>=24.0.0'}
 
   fast-deep-equal@3.1.3:
@@ -4736,7 +4736,7 @@ snapshots:
       giget: 3.3.1
       jiti: 2.6.1
 
-  c8y-realtime@0.4.0: {}
+  c8y-realtime@0.4.1: {}
 
   cac@7.0.0: {}
 
@@ -5242,7 +5242,7 @@ snapshots:
 
   extend@3.0.2: {}
 
-  fake-c8y@0.5.1: {}
+  fake-c8y@0.5.2: {}
 
   fast-deep-equal@3.1.3: {}
 
