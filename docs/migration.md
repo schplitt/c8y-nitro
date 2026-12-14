@@ -1,5 +1,40 @@
 # Migration
 
+## 0.12.1 to 0.13.0
+
+This release upgrades the Nitro peer dependency from `3.0.261103-rc` to `3.0.261211-rc`, and changes how c8y-nitro logs.
+
+### Required changes
+
+#### Update Nitro
+
+The peer dependency is pinned exactly, so Nitro must be bumped in lockstep:
+
+```sh
+pnpm add -D nitro@3.0.261211-rc
+```
+
+### Breaking changes
+
+- **c8y-nitro no longer passes `exclude` to evlog.** Before, it passed the liveness and readiness paths as `exclude`, which replaced any `exclude` in your `evlog.config.ts`. Now an `exclude` or `include` in your file is used as you wrote it, and a small middleware drops the probe events instead. Probe requests still produce no log event, except when they record an error: those are now logged, so a failing probe handler can add a log event on every probe. See [Logging](/guide/logging).
+- **c8y-nitro's own log lines are evlog events.** Realtime and task failures no longer use `console`, and the dev-user warning no longer uses consola. They are structured events with an `action` field, for example `task-job-failed` or `realtime-repair`. If you grep or parse the old text lines, update your filters. Failed `@c8y/client` requests in them are reduced to a message, a status and a code and status text, with no request or response headers or bodies. The realtime client's `debug` messages are no longer printed.
+
+### Check the Nitro release notes
+
+c8y-nitro itself needed no code changes for this Nitro release. Things you may notice in your service:
+
+- **`HEAD` requests.** Each `GET` route now also answers `HEAD`. A `HEAD` on a path that only has routes for other methods gets `405` instead of `404`, and the `Allow` header lists `HEAD` when `GET` is allowed.
+- **A route that shadows another.** If your file route has the same path and method as a route c8y-nitro registers (for example `routes/_c8y_nitro/liveness.get.ts`), c8y-nitro's route still wins, as before. Nitro now leaves your shadowed route out of the build, and in dev (including Vitest) it logs a warning that it "is shadowed".
+- **Stricter paths on Node (srvx 1.0.9).** A request whose path contains a raw `\` or a `.` or `..` segment (also percent-encoded) is answered with `400` before it reaches your routes. Browsers and HTTP clients normalize these before sending.
+- **WebSocket upgrades** to a route that has no WebSocket hooks are no longer accepted. The client gets that route's normal HTTP response instead of an open socket.
+- **h3 2.1:** `readBody()` rejects `multipart/form-data` with `415`, and cookie sessions add `Vary: Cookie`.
+
+See the [release notes](https://github.com/nitrojs/nitro/releases/tag/v3.0.261211-rc) for the full list, including the new `shutdown` hook.
+
+### Other changes you may notice
+
+- **New exports in `c8y-nitro/utils`:** `log`, `getLogger`, `parseError`, `EvlogError`, and the types `RequestLogger`, `ErrorOptions` and `EvlogErrorData`. `useLogger` and `createError` work as before.
+
 ## 0.11.3 to 0.12.0
 
 This release upgrades the Nitro peer dependency from `3.0.261102-rc` to `3.0.261103-rc`, and `c8y-realtime` to 0.4.0.

@@ -235,8 +235,8 @@ catalogs:
       specifier: ^4.80.1
       version: 4.80.1
     nitro:
-      specifier: 3.0.261103-rc
-      version: 3.0.261103-rc
+      specifier: 3.0.261211-rc
+      version: 3.0.261211-rc
     pathe:
       specifier: ^2.0.3
       version: 2.0.3
@@ -301,7 +301,7 @@ importers:
         version: 11.0.1
       evlog:
         specifier: 'catalog:'
-        version: 2.38.1(nitro@3.0.261103-rc)(ofetch@1.5.1)(vite@8.4.0(@types/node@26.6.11)(jiti@2.6.1)(yaml@2.9.0))
+        version: 2.38.1(nitro@3.0.261211-rc)(ofetch@1.5.1)(vite@8.4.0(@types/node@26.6.11)(jiti@2.6.1)(yaml@2.9.0))
       fake-c8y:
         specifier: 'catalog:'
         version: 0.5.2
@@ -312,8 +312,8 @@ importers:
         specifier: 'catalog:'
         version: 2.0.2
       nitro:
-        specifier: 3.0.261103-rc
-        version: 3.0.261103-rc
+        specifier: 3.0.261211-rc
+        version: 3.0.261211-rc
       pathe:
         specifier: 'catalog:'
         version: 2.0.3
@@ -362,7 +362,7 @@ importers:
         version: 0.23.7(typescript@6.0.3)
       tsnapi:
         specifier: 'catalog:'
-        version: 1.6.1(ocache@0.3.1)(srvx@1.0.8)(vitest@5.1.2(@types/node@26.6.11)(vite@8.4.0(@types/node@26.6.11)(jiti@2.6.1)(yaml@2.9.0)))
+        version: 1.6.1(ocache@0.3.2)(srvx@1.0.8)(vitest@5.1.2(@types/node@26.6.11)(vite@8.4.0(@types/node@26.6.11)(jiti@2.6.1)(yaml@2.9.0)))
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
@@ -389,7 +389,7 @@ importers:
         version: link:..
       nitro:
         specifier: 'catalog:'
-        version: 3.0.261103-rc
+        version: 3.0.261211-rc
       rolldown:
         specifier: 'catalog:'
         version: 1.3.4
@@ -1806,6 +1806,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -2264,6 +2265,19 @@ packages:
 
   h3@2.0.8:
     resolution: {integrity: sha512-ENuKlF9kC6E6PrvY1PUyE0qkrnnPTIt2/v48uyEEfTVfgoiqBCE0uwwf++2XrWwT1gxjQBDLQ8PAsmZVniKvTw==}
+    engines: {node: '>=20.19.0'}
+    hasBin: true
+    peerDependencies:
+      crossws: ^0.4.12
+      ocache: '>=0.3.0'
+    peerDependenciesMeta:
+      crossws:
+        optional: true
+      ocache:
+        optional: true
+
+  h3@2.1.1:
+    resolution: {integrity: sha512-yRUnPlR5YTaEjF7QMv1EupeJK8AiWot2VVyIJzMM/7dgdEvWGYCD1bDlTfm0o0tglpagRBlQKmnDliLS+0nFmA==}
     engines: {node: '>=20.19.0'}
     hasBin: true
     peerDependencies:
@@ -2750,8 +2764,8 @@ packages:
   natural-compare@1.4.0:
     resolution: {integrity: sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==}
 
-  nitro@3.0.261103-rc:
-    resolution: {integrity: sha512-tLD7r5fWCtwnQEE4ZkckLUnx1wkWDaLY48dD+BCJtcQ+srSWAUpxJEK3YfTsgN3v+e4UgBYRzuR7zV7Sqns/zA==}
+  nitro@3.0.261211-rc:
+    resolution: {integrity: sha512-10t9Y/hRS+Cs6mb6fz8JSfF2K6fcRnQHec7vJFKv5wcVgpJghO/TA1gZkrSH4QjKsGr3ZNmuE9iUvaejPggdjg==}
     engines: {node: '>=22.22.0'}
     hasBin: true
 
@@ -2785,8 +2799,8 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
-  ocache@0.3.1:
-    resolution: {integrity: sha512-qeBrhQ0ly6tgXsakgNwLx6diRUppJZIcV5OjVGa5yp9HzztutkaGDDXJqVMo1fKWz5fNDtTp3iPU2fuhHf0+Lg==}
+  ocache@0.3.2:
+    resolution: {integrity: sha512-wu82jmgyoORtWMBZy6PvyJ8dBhtaOOhCwfRnSKBRbnSLht/RqNUs5WUzOxw5/IikJLMC9e+s1ReReZm4XbrNoQ==}
 
   ofetch@1.5.1:
     resolution: {integrity: sha512-2W4oUZlVaqAPAil6FUg/difl6YhqhUR7x2eZY4bQCko22UXg3hptq9KLQdqFClV+Wu85UX7hNtdGTngi/1BxcA==}
@@ -3059,6 +3073,11 @@ packages:
 
   spdx-license-ids@3.0.23:
     resolution: {integrity: sha512-CWLcCCH7VLu13TgOH+r8p1O/Znwhqv/dbb6lqWy67G+pT1kHmeD/+V36AVb/vq8QMIQwVShJ6Ssl5FPh0fuSdw==}
+
+  srvx@1.0.10:
+    resolution: {integrity: sha512-3kIzb8RHaNTTuQEy/9hgh/UQudSzqYP6kZzyzBBULm1D4kGbgBU867Q/2kCfWS0X3GZuVEgmOKcY0nAXXBePXg==}
+    engines: {node: '>=20.16.0'}
+    hasBin: true
 
   srvx@1.0.8:
     resolution: {integrity: sha512-ngFS/J6St4PJfHRHGjr78xkPPtbyXtdMOLNE4x/XZunEK3OhV7aGUWMHf9WTUEy6wm1U0W4okkd82ZFFWRVQTw==}
@@ -3645,9 +3664,9 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@devframes/service-shiki@1.4.0(devframe@1.4.0(cac@7.1.0)(ocache@0.3.1)(srvx@1.0.8))':
+  '@devframes/service-shiki@1.4.0(devframe@1.4.0(cac@7.1.0)(ocache@0.3.2)(srvx@1.0.8))':
     dependencies:
-      devframe: 1.4.0(cac@7.1.0)(ocache@0.3.1)(srvx@1.0.8)
+      devframe: 1.4.0(cac@7.1.0)(ocache@0.3.2)(srvx@1.0.8)
       shiki: 4.6.0
 
   '@docsearch/css@4.7.1': {}
@@ -4868,6 +4887,10 @@ snapshots:
       shebang-command: 2.0.0
       which: 2.0.2
 
+  crossws@0.4.17(srvx@1.0.10):
+    optionalDependencies:
+      srvx: 1.0.10
+
   crossws@0.4.17(srvx@1.0.8):
     optionalDependencies:
       srvx: 1.0.8
@@ -4907,10 +4930,10 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  devframe@1.4.0(cac@7.1.0)(ocache@0.3.1)(srvx@1.0.8):
+  devframe@1.4.0(cac@7.1.0)(ocache@0.3.2)(srvx@1.0.8):
     dependencies:
       crossws: 0.4.17(srvx@1.0.8)
-      h3: 2.0.8(crossws@0.4.17(srvx@1.0.8))(ocache@0.3.1)
+      h3: 2.0.8(crossws@0.4.17(srvx@1.0.8))(ocache@0.3.2)
       nostics: 1.4.0
       pathe: 2.0.3
     optionalDependencies:
@@ -4952,8 +4975,8 @@ snapshots:
 
   env-runner@0.3.11:
     dependencies:
-      crossws: 0.4.17(srvx@1.0.8)
-      srvx: 1.0.8
+      crossws: 0.4.17(srvx@1.0.10)
+      srvx: 1.0.10
 
   es-define-property@1.0.1: {}
 
@@ -5224,9 +5247,9 @@ snapshots:
 
   esutils@2.0.3: {}
 
-  evlog@2.38.1(nitro@3.0.261103-rc)(ofetch@1.5.1)(vite@8.4.0(@types/node@26.6.11)(jiti@2.6.1)(yaml@2.9.0)):
+  evlog@2.38.1(nitro@3.0.261211-rc)(ofetch@1.5.1)(vite@8.4.0(@types/node@26.6.11)(jiti@2.6.1)(yaml@2.9.0)):
     optionalDependencies:
-      nitro: 3.0.261103-rc
+      nitro: 3.0.261211-rc
       ofetch: 1.5.1
       vite: 8.4.0(@types/node@26.6.11)(jiti@2.6.1)(yaml@2.9.0)
 
@@ -5352,13 +5375,21 @@ snapshots:
 
   graceful-fs@4.2.11: {}
 
-  h3@2.0.8(crossws@0.4.17(srvx@1.0.8))(ocache@0.3.1):
+  h3@2.0.8(crossws@0.4.17(srvx@1.0.8))(ocache@0.3.2):
     dependencies:
       rou3: 1.0.0
       srvx: 1.0.8
     optionalDependencies:
       crossws: 0.4.17(srvx@1.0.8)
-      ocache: 0.3.1
+      ocache: 0.3.2
+
+  h3@2.1.1(crossws@0.4.17(srvx@1.0.8))(ocache@0.3.2):
+    dependencies:
+      rou3: 1.0.0
+      srvx: 1.0.10
+    optionalDependencies:
+      crossws: 0.4.17(srvx@1.0.8)
+      ocache: 0.3.2
 
   has-flag@3.0.0:
     optional: true
@@ -6022,14 +6053,14 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  nitro@3.0.261103-rc:
+  nitro@3.0.261211-rc:
     dependencies:
-      crossws: 0.4.17(srvx@1.0.8)
+      crossws: 0.4.17(srvx@1.0.10)
       env-runner: 0.3.11
-      h3: 2.0.8(crossws@0.4.17(srvx@1.0.8))(ocache@0.3.1)
-      ocache: 0.3.1
+      h3: 2.1.1(crossws@0.4.17(srvx@1.0.8))(ocache@0.3.2)
+      ocache: 0.3.2
       rou3: 1.0.0
-      srvx: 1.0.8
+      srvx: 1.0.10
 
   node-fetch-native@1.6.7: {}
 
@@ -6053,7 +6084,7 @@ snapshots:
 
   obug@3.0.0: {}
 
-  ocache@0.3.1: {}
+  ocache@0.3.2: {}
 
   ofetch@1.5.1:
     dependencies:
@@ -6376,6 +6407,8 @@ snapshots:
 
   spdx-license-ids@3.0.23: {}
 
+  srvx@1.0.10: {}
+
   srvx@1.0.8: {}
 
   std-env@3.10.0: {}
@@ -6495,12 +6528,12 @@ snapshots:
 
   tslib@2.8.1: {}
 
-  tsnapi@1.6.1(ocache@0.3.1)(srvx@1.0.8)(vitest@5.1.2(@types/node@26.6.11)(vite@8.4.0(@types/node@26.6.11)(jiti@2.6.1)(yaml@2.9.0))):
+  tsnapi@1.6.1(ocache@0.3.2)(srvx@1.0.8)(vitest@5.1.2(@types/node@26.6.11)(vite@8.4.0(@types/node@26.6.11)(jiti@2.6.1)(yaml@2.9.0))):
     dependencies:
-      '@devframes/service-shiki': 1.4.0(devframe@1.4.0(cac@7.1.0)(ocache@0.3.1)(srvx@1.0.8))
+      '@devframes/service-shiki': 1.4.0(devframe@1.4.0(cac@7.1.0)(ocache@0.3.2)(srvx@1.0.8))
       '@vitest/utils': 5.1.2
       cac: 7.1.0
-      devframe: 1.4.0(cac@7.1.0)(ocache@0.3.1)(srvx@1.0.8)
+      devframe: 1.4.0(cac@7.1.0)(ocache@0.3.2)(srvx@1.0.8)
       magic-string: 1.4.5
       oxc-parser: 0.156.0
       tinyglobby: 0.2.17
