@@ -36,6 +36,26 @@ describe('logging', () => {
     expect(logs.output()).toContain('user_789')
   })
 
+  it('returns the request logger from getLogger(event) and re-exports log helpers', async () => {
+    const { res, json } = await fetchJson('/logging/get-logger')
+
+    expect(res.status).toBe(200)
+    expect(json).toEqual({ sameLogger: true, parsed: 418 })
+
+    await sleep(100)
+
+    expect(logs.output()).toMatch(/GET \/logging\/get-logger/)
+    expect(logs.output()).toContain('user_321')
+    expect(logs.output()).toContain('test-global-log')
+  })
+
+  it('throws a TypeError from getLogger(useRequest())', async () => {
+    const { res, json } = await fetchJson('/logging/get-logger-request')
+
+    expect(res.status).toBe(200)
+    expect(json).toEqual({ threw: true, typeError: true })
+  })
+
   it('logs the error wide event and returns structured error JSON', async () => {
     const { res, json } = await fetchJson('/logging/error')
 

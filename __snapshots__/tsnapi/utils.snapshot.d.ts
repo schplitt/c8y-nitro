@@ -160,4 +160,11 @@ interface UseTenantOptions {
 
 // #region Other
 export { createLogger }
+export { ErrorOptions }
+export { EvlogError }
+export { EvlogErrorData }
+export { getLogger }
+export { log }
+export { parseError }
+export { RequestLogger }
 // #endregion

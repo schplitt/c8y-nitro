@@ -30,4 +30,8 @@ export var useTenantOptions /* const */
 
 // #region Other
 export { createLogger }
+export { EvlogError }
+export { getLogger }
+export { log }
+export { parseError }
 // #endregion

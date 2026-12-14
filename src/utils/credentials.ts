@@ -68,7 +68,7 @@ function shouldEmitTenantCredentialsUpdated(prev: TenantCredentials | null, next
  * @example
  * // Get all subscribed tenant credentials:
  * const credentials = await useSubscribedTenantCredentials()
- * console.log(Object.keys(credentials)) // ['t12345', 't67890']
+ * const tenantIds = Object.keys(credentials) // ['t12345', 't67890']
  *
  * // Access specific tenant:
  * const tenant1Creds = credentials['t12345']
@@ -139,7 +139,7 @@ export const useSubscribedTenantCredentials: (() => Promise<TenantCredentials>) 
  * @example
  * // Get deployed tenant credentials:
  * const creds = await useDeployedTenantCredentials()
- * console.log(creds.tenant, creds.user)
+ * const { tenant, user } = creds
  *
  * // Invalidate cache:
  * await useDeployedTenantCredentials.invalidate()
@@ -179,7 +179,7 @@ export const useDeployedTenantCredentials: (() => Promise<ICredentials>) & {
  * @example
  * // In a request handler:
  * const userCreds = await useUserTenantCredentials(event)
- * console.log(userCreds.tenant, userCreds.user)
+ * useLogger(event).set({ tenant: { id: userCreds.tenant } })
  *
  * // Credentials are automatically cached for the request duration
  * const sameCreds = await useUserTenantCredentials(event) // Uses cached value

@@ -42,7 +42,7 @@ export default definePlugin((nitroApp) => {
     const previousTenants = prev ? Object.keys(prev) : []
     const nextTenants = Object.keys(next)
 
-    console.log({ previousTenants, nextTenants })
+    syncTenants(previousTenants, nextTenants)
   })
 })
 ```

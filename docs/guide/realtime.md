@@ -30,16 +30,16 @@ Register handlers directly on the returned client — the first argument is the 
 ```ts
 const rt = await useTenantRealtimeClient(event)
 
-rt.alarms.onCreate('*', (alarm) => log.info(alarm.severity, alarm.text))
-rt.measurements.onCreate('device42', (m) => log.info(m.type, m.time))
+rt.alarms.onCreate('*', (alarm) => handleAlarm(alarm))
+rt.measurements.onCreate('device42', (m) => handleMeasurement(m))
 // DELETE payloads are not the object: read the id from the notification
-rt.managedObjects.onDelete('*', (_payload, n) => log.info('deleted', n.description.sourceId))
+rt.managedObjects.onDelete('*', (_payload, n) => handleDeleted(n.description.sourceId))
 
 // Same thing as a single key string:
-rt.hook('alarms:create:*', (alarm) => log.info(alarm.severity))
+rt.hook('alarms:create:*', (alarm) => handleAlarm(alarm))
 
 // Every notification:
-rt.onAny((payload, n) => log.info(n.description.type, n.action))
+rt.onAny((payload, n) => handleNotification(n.description.type, n.action))
 ```
 
 See the [`c8y-realtime` docs](https://github.com/schplitt/c8y-realtime) for the full handler surface (`onCreate`/`onUpdate`/`onDelete`/`onAny`, scoping rules, `unsubscribe`/`detach`/`hookKeys`, persistence).
