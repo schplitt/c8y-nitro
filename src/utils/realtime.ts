@@ -2,10 +2,12 @@ import { Client } from '@c8y/client'
 import type { ICredentials } from '@c8y/client'
 import { createRealtimeClient } from 'c8y-realtime'
 import type { ConsumerResilienceOptions, RealtimeClient, SubscriptionApi, WebSocketFactory } from 'c8y-realtime'
+import { log } from 'evlog'
 import { WebSocket } from 'ws'
 import { useSubscribedTenantCredentials } from './credentials'
 import { getCurrentUserTenantId } from './internal/tenant'
 import { useTestingHooks } from './internal/testing'
+import { createRealtimeLogger, toLoggableError } from './internal/logging'
 import { createError } from './logging'
 import { useRuntimeConfig } from 'nitro/runtime-config'
 import { useNitroHooks } from 'nitro/app'
@@ -132,8 +134,8 @@ function createRealtimeClientForTenant(tenantId: string, creds: ICredentials): R
     // `c8y-nitro/testing` swaps in an in-memory socket (never set in production).
     webSocketImpl: (useTestingHooks()?.WebSocket as WebSocketFactory | undefined) ?? wsWebSocketImpl,
     // Background lifecycle runs outside a request, so the request-scoped
-    // `useLogger` is unavailable here; `console` matches the lib's Logger shape.
-    logger: console,
+    // `useLogger` is unavailable here; forward to evlog's global `log`.
+    logger: createRealtimeLogger(tenantId),
   })
 }
 
@@ -215,7 +217,12 @@ async function repairUnhealthyClients(): Promise<void> {
       } catch (error) {
         // Creds still don't authenticate, or the client raced back to healthy —
         // leave it for the next sweep.
-        console.error(`c8y-nitro realtime: could not repair client for tenant '${tenantId}'`, error)
+        log.error({
+          action: 'realtime-repair',
+          tenant: { id: tenantId },
+          message: 'Could not repair the realtime client',
+          error: toLoggableError(error),
+        })
       }
     }
   } finally {
@@ -243,7 +250,7 @@ function ensureLifecycleWired(): void {
 
   sweepTimer = setInterval(() => {
     repairUnhealthyClients().catch((error) => {
-      console.error('c8y-nitro realtime: repair sweep failed', error)
+      log.error({ action: 'realtime-repair-sweep', message: 'Realtime repair sweep failed', error: toLoggableError(error) })
     })
   }, REPAIR_SWEEP_INTERVAL_MS)
   // The sweep must not keep the process alive on its own.

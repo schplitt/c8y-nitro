@@ -1,7 +1,10 @@
 import { defineHandler } from 'nitro/h3'
 import process from 'node:process'
 import { Buffer } from 'node:buffer'
-import consola from 'consola'
+import { log } from 'evlog'
+
+// Warn about missing dev variables once per process, not on every request.
+let warnedMissingDevVars = false
 
 // Middleware to inject a development c8y user into the request during development mode
 export default defineHandler((event) => {
@@ -13,7 +16,14 @@ export default defineHandler((event) => {
       const requiredDevEnvVars = ['C8Y_DEVELOPMENT_TENANT', 'C8Y_DEVELOPMENT_USER', 'C8Y_DEVELOPMENT_PASSWORD']
       const missingDevVars = requiredDevEnvVars.filter((varName) => !process.env[varName])
       if (missingDevVars.length > 0) {
-        consola.warn(`Missing development environment variables: ${missingDevVars.join(', ')}. Dev user injection will be skipped. Routes requiring authentication or roles will fail.`)
+        if (!warnedMissingDevVars) {
+          warnedMissingDevVars = true
+          log.warn({
+            action: 'dev-user-injection-skipped',
+            message: 'Missing development environment variables. Dev user injection is skipped; routes that require authentication or roles will fail.',
+            missing: missingDevVars,
+          })
+        }
       } else {
         // build basic auth header in form "tenant/user:password"
         const authString = `${process.env.C8Y_DEVELOPMENT_TENANT}/${process.env.C8Y_DEVELOPMENT_USER}:${process.env.C8Y_DEVELOPMENT_PASSWORD}`
