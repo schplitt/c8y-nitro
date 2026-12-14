@@ -4,7 +4,7 @@ minimumReleaseAgeExclude:
   - db0@0.4.1
   - fake-c8y@0.5.2
   - h3@2.0.1-rc.31
-  - nitro@3.0.261103-rc
+  - nitro@3.0.261211-rc
   - srvx@1.0.3
   - unstorage@2.0.0-alpha.10
   - '@schplitt/eslint-config@1.6.0'
@@ -40,7 +40,7 @@ catalog:
   fflate: ^0.8.3
   itty-time: ^2.0.2
   memfs: ^4.80.1
-  nitro: 3.0.261103-rc
+  nitro: 3.0.261211-rc
   pathe: ^2.0.3
   pkg-types: ^2.4.0
   rolldown: ^1.3.4
