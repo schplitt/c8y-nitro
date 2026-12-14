@@ -71,11 +71,13 @@ export function c8y(): NitroModule {
       // setup evlog for logging in runtime
       let manifest = await createC8yManifestFromNitro(nitro)
 
+      // No `exclude` here: evlog replaces list options, so it would drop the
+      // user's `exclude` from evlog.config.ts. Probe requests are dropped by the
+      // `drop-probe-logs` runtime middleware instead.
       const { setup: setupEvlog } = evlog({
         env: {
           service: manifest.name,
         },
-        exclude: [manifest.livenessProbe?.httpGet?.path, manifest.readinessProbe?.httpGet?.path].filter(Boolean) as string[],
       })
 
       await setupEvlog(nitro)

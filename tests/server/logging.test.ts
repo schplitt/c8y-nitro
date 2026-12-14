@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { serverFetch } from 'nitro'
+import process from 'node:process'
 import { captureLogs, fetchJson, sleep } from './utils'
 
 describe('logging', () => {
@@ -71,6 +72,7 @@ describe('logging', () => {
     expect(logs.output()).toContain('user_456')
   })
 
+  // Proves the discard: without drop-probe-logs, these GET probes are logged.
   it('does not log liveness and readiness probe requests', async () => {
     expect((await serverFetch('/_c8y_nitro/liveness')).status).toBe(200)
     expect((await serverFetch('/_c8y_nitro/readiness')).status).toBe(200)
@@ -81,5 +83,42 @@ describe('logging', () => {
     expect(logs.output()).toMatch(/GET \/hello/)
     expect(logs.output()).not.toMatch(/GET \/_c8y_nitro\/liveness/)
     expect(logs.output()).not.toMatch(/GET \/_c8y_nitro\/readiness/)
+  })
+
+  it('ignores a trailing slash on the probe path', async () => {
+    expect((await serverFetch('/_c8y_nitro/liveness/')).status).toBe(200)
+
+    await sleep(100)
+
+    expect(logs.output()).not.toMatch(/GET \/_c8y_nitro\/liveness/)
+  })
+
+  it('still logs a probe request that records an error', async () => {
+    // Proves errored probe requests survive the discard: the probe routes only
+    // answer GET, so a POST fails with 405 and its event is still emitted.
+    expect((await serverFetch('/_c8y_nitro/liveness', { method: 'POST' })).status).toBe(405)
+
+    await sleep(100)
+
+    expect(logs.output()).toMatch(/POST \/_c8y_nitro\/liveness/)
+  })
+})
+
+describe('dev user injection without dev variables', () => {
+  const logs = captureLogs()
+
+  it('warns once per process, not per request', async () => {
+    const saved = process.env.C8Y_DEVELOPMENT_PASSWORD
+    delete process.env.C8Y_DEVELOPMENT_PASSWORD
+    try {
+      await serverFetch('/hello')
+      await serverFetch('/hello')
+    } finally {
+      process.env.C8Y_DEVELOPMENT_PASSWORD = saved
+    }
+
+    await sleep(100)
+
+    expect(logs.output().match(/dev-user-injection-skipped/g)).toHaveLength(1)
   })
 })

@@ -233,6 +233,8 @@ log.info({ action: 'startup', cache: { warmed: true, entries: 120 } })
 
 The tagged form `log.info('tag', 'message')` is the last resort. Inside a request, never use `log`: add fields to the request's wide event instead.
 
+Events from the global `log` skip the `evlog:enrich` and `evlog:drain` Nitro hooks. They have no `microservice` field and reach only the drains set in `evlog.config.ts` or in evlog plugins, not drains you attach with a Nitro hook.
+
 ## Configuration
 
 To change evlog settings, create an `evlog.config.ts` in your project root. Import `defineEvlog` from `evlog`, which is a dependency of `c8y-nitro` (add it to your own `package.json` if your package manager does not hoist it):
@@ -256,9 +258,9 @@ export default defineEvlog({
 
 How it combines with what `c8y-nitro` sets:
 
-- `c8y()` passes two options to evlog: `env.service` (your manifest name) and `exclude` (the liveness and readiness probe paths). These **replace** the same options in `evlog.config.ts`; they are not merged.
-- **Limitation:** because `exclude` is replaced, an `exclude` you set in `evlog.config.ts` is ignored. Use `include` or sampling instead.
-- Everything else in the file applies, including `drain`, `enrich` and `keep`, which run next to the `evlog:*` Nitro hooks.
+- `c8y()` passes one option to evlog: `env.service` (your manifest name). It **replaces** `env.service` in `evlog.config.ts`.
+- Liveness and readiness probe requests produce no wide event: `c8y-nitro` drops them itself. A probe request that records an error is still logged.
+- `c8y()` does not set `exclude` (or `include`), so evlog uses the values from your file, as evlog documents. The other settings in the file apply too, including `drain`, `enrich` and `keep`, which run next to the `evlog:*` Nitro hooks.
 
 Short notes on common settings:
 
@@ -305,7 +307,7 @@ Copy this block into your project's `AGENTS.md` (or `CLAUDE.md`) so coding agent
 - `getLogger(event)` takes the H3Event. It returns `undefined` when no logger is attached, but throws a `TypeError` for `useRequest()`. Use `useLogger(useRequest())` with `experimental.asyncContext`.
 - Structured wide events everywhere, also outside a request: in tasks, jobs and background work, define the unit of work (one job run, one batch), create one `createLogger({ action: '...', ... })` for it, `log.set(...)` as it progresses, and `log.emit()` once when it ends. Never emit per message or per hook call. `log.fork()` is not available in c8y-nitro.
 - The global `log` is an escape hatch for rare one-off notices (e.g. a single startup line) where a structured event is not possible or not needed. Anything recurring MUST use structured events. If you use `log`, prefer `log.info({ action: '...', ... })` over `log.info('tag', 'message')`.
-- Configure evlog in `evlog.config.ts` with `defineEvlog` from `evlog`. `env.service` and `exclude` are set by c8y-nitro and replace the file's values, so an `exclude` in the file is ignored.
+- Configure evlog in `evlog.config.ts` with `defineEvlog` from `evlog`. c8y-nitro sets `env.service` (it replaces the file's value) and drops probe requests itself; everything else in the file, including `exclude`, applies.
 <!-- c8y-nitro-logging:end -->
 ```
 

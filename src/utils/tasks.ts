@@ -3,6 +3,7 @@ import type { TaskContext, TaskPayload } from 'nitro/types'
 import { Cron } from 'croner'
 import { ms } from 'itty-time'
 import { useTestingHooks } from './internal/testing'
+import { logJobFailure } from './internal/logging'
 
 /**
  * Concurrency policy for a single job.
@@ -466,7 +467,7 @@ export function c8yTasks(): TaskRegistry {
       const callback = (): void => {
         Promise.resolve(execute(record))
           .catch((error) => {
-            console.error(`c8y-nitro: job "${name}" (task "${task}") failed`, error)
+            logJobFailure(name, task, 'scheduled', error)
           })
           .finally(() => {
             // Clean up one-shot jobs and recurring jobs that have exhausted maxRuns.
@@ -493,7 +494,7 @@ export function c8yTasks(): TaskRegistry {
 
       if (isRecurring && options.immediate) {
         Promise.resolve(execute(record)).catch((error) => {
-          console.error(`c8y-nitro: job "${name}" immediate run failed`, error)
+          logJobFailure(name, task, 'immediate', error)
         })
       }
 
