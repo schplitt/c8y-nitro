@@ -96,7 +96,7 @@ export async function useUserTenantClient(requestOrEvent: ServerRequest | H3Even
  * const clients = await useSubscribedTenantClients()
  * for (const [tenant, client] of Object.entries(clients)) {
  *   const { data } = await client.inventory.list()
- *   console.log(`Tenant ${tenant} has ${data.length} inventory items`)
+ *   const itemCount = data.length
  * }
  */
 export async function useSubscribedTenantClients(): Promise<Record<string, Client>> {

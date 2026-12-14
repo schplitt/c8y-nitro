@@ -269,8 +269,8 @@ function ensureLifecycleWired(): void {
  * Register handlers directly on the returned client (see `c8y-realtime`):
  * @example
  * const rt = await useTenantRealtimeClient(event)
- * rt.alarms.onCreate('*', alarm => log.info(alarm.severity, alarm.text))
- * rt.measurements.onCreate('device42', m => log.info(m.type, m.time))
+ * rt.alarms.onCreate('*', alarm => handleAlarm(alarm))
+ * rt.measurements.onCreate('device42', m => handleMeasurement(m))
  * @param input - A tenant id, `ICredentials`, a `Client`, or an `H3Event`/`ServerRequest`.
  */
 export async function useTenantRealtimeClient(input: TenantRealtimeInput): Promise<RealtimeClient> {

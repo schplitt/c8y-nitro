@@ -12,7 +12,7 @@ import { useUserClient } from './client'
  * @example
  * // In a request handler:
  * const user = await useUser(event)
- * console.log(user.userName, user.email)
+ * useLogger(event).set({ user: { id: user.userName } })
  */
 export async function useUser(requestOrEvent: ServerRequest | H3Event) {
   const request = 'req' in requestOrEvent ? requestOrEvent.req : requestOrEvent
@@ -52,7 +52,7 @@ export async function useUser(requestOrEvent: ServerRequest | H3Event) {
  * @example
  * // In a request handler:
  * const roles = await useUserRoles(event)
- * console.log(roles) // ['ROLE_INVENTORY_READ', 'ROLE_INVENTORY_ADMIN']
+ * useLogger(event).set({ user: { roles } }) // ['ROLE_INVENTORY_READ', 'ROLE_INVENTORY_ADMIN']
  */
 export async function useUserRoles(requestOrEvent: ServerRequest | H3Event) {
   const request = 'req' in requestOrEvent ? requestOrEvent.req : requestOrEvent

@@ -468,7 +468,7 @@ If you find a difference from the real platform, please [open an issue in fake-c
 Every request your service sent to the platform in the current test is recorded:
 
 ```ts
-console.log(c8y.calls) // method, path, query, body, tenant, user
+const calls = c8y.calls // method, path, query, body, tenant, user
 c8y.callsTo('GET /inventory/**')
 expect(c8y).toHaveReceived('GET /tenant/options/**', { times: 1 })
 ```
